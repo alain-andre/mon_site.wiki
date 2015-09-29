@@ -1,4 +1,4 @@
-Cet article décrit comment faire une application web en utilisant Angularjs pour le frontend et rails pour la backend. 
+Cet article décrit comment faire une application web en utilisant Angularjs pour le frontend et rails pour la backend. Tout au long de l'article, changez **starter** par le nom de votre application.
 
 # frontend
 Tout d'abord nous allons commencer par le frontend. Cette partie doit nous permettre de nous **identifier** avec un compte twitter, nous donner **accès** à une partie spécifique et nous afficher une page d'**identification** si nous ne sommes pas encore identifiés.
@@ -21,17 +21,18 @@ On doit ensuite ajouter les appels aux scripts. Assurez vous d'avoir *angular*, 
 Il reste à modifier le fichier *www/js/app.js* et à s'assurer qu'il ajoute la dépendance **ng-token-auth** et ajoutez la configuration suivante pour le *$authProvider*.
 
 ```javascript
-angular.module('myApp', ['ng-token-auth'])
-    .config(function($authProvider) {
-        $authProvider.configure({
-            apiUrl: 'http://api.example.com',
-            authProviderPaths: {
-                twitter:  '/auth/twitter',
-                facebook: '/auth/facebook',
-                google:   '/auth/google'
-            }
-        });
+angular.module('starter', ['ng-token-auth'])
+  .config(function($authProvider) {
+    $authProvider.configure({
+      apiUrl: 'http://api.example.com',
+      storage:          'localStorage',
+      authProviderPaths: {
+        twitter:  '/auth/twitter',
+        facebook: '/auth/facebook',
+        google:   '/auth/google'
+      }
     });
+});
 ```
 
 Ensuite, nous allons créer 3 fichiers dans *www/js*: *controllers.js*, *services.js*, *constants.js* et les ajouter dans le *header* du fichier *index.html*.
@@ -44,7 +45,7 @@ Ensuite, nous allons créer 3 fichiers dans *www/js*: *controllers.js*, *service
 Maintenant nous allons créer les fichiers suivants dans *www/templates/*: *login.html* et *dashboard.html*.
 
 # Création des constantes
-Ouvrez le fichier *www/js/constants.js* et ajoutez-y les lignes suivantes (changez **starter** par le nom de votre app). Ceci va nous permettre d'accéder à ces informations de partout dans notre application comme un service; Angularjs les appelle d'ailleurs des **constant service**.
+Ouvrez le fichier *www/js/constants.js* et ajoutez-y les lignes suivantes. Ceci va nous permettre d'accéder à ces informations de partout dans notre application comme un service; Angularjs les appelle d'ailleurs des **constant service**.
 
 ```javascript
 angular.module('starter')
@@ -69,7 +70,7 @@ Ouvrez le fichier *www/index.html* et ajoutez *ng-controller="AppCtrl"*.
 <body ng-app="starter" ng-controller="AppCtrl">
 ```
 
-Ouvrez ensuite le fichier *www/js/controller.js* et ajoutez-y les lignes suivantes (remplacez toujours **starter** par le nom de votre app).
+Ouvrez ensuite le fichier *www/js/controller.js* et ajoutez-y les lignes suivantes.
 
 ```javascript
 angular.module('starter')
@@ -81,6 +82,7 @@ angular.module('starter')
       $auth.authenticate(oauth)
         .then(function(resp) {
           // handle success
+          console.log(resp);
         })
         .catch(function(resp) {
           // handle errors
