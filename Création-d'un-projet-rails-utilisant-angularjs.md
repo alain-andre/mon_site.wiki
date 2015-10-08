@@ -33,13 +33,14 @@ group :development, :test do
 end
 ```
 
-Exécuter la commande `bundle`.
+Exécuter la commande `bundle` puis `rails g bower_rails:initialize json`.
 
-Créer le fichier *Bowerfile* à la racine du projet.
+Dans le fichier *Bowerfile* à la racine du projet ajouter : 
 
 ```javascript
-asset 'angular'
-asset 'bootstrap-sass-official'
+asset 'ionic', 'driftyco/ionic-bower#1.0.0'
+asset 'angular-cookie'
+asset 'ng-token-auth', '~0.0.28'
 ```
 
 Exécuter la commande `rake bower:install`.
@@ -54,7 +55,13 @@ Ajouter dans *config/application.rb*
 end
 ```
 
-Dans *application.js*, retirer la ligne `//= require turbolinks` et y mettre  `//= require angular/angular`.
+Dans *application.js*, retirer la ligne `//= require turbolinks` et y mettre.
+  
+```ruby
+//= require ionic/js/ionic.bundle.js
+//= require angular-cookie/angular-cookie.js
+//= require ng-token-auth/dist/ng-token-auth.js
+```
 
 Dans *application.css.scss*
 
@@ -62,8 +69,7 @@ Dans *application.css.scss*
   *= require_tree .
   */
 
-@import "bootstrap-sass-official/assets/stylesheets/bootstrap-sprockets";
-@import "bootstrap-sass-official/assets/stylesheets/bootstrap";
+@import "ionic/css/ionic.css";
 ```
 
 Dans *config/routes.rb*, ajouter `root 'home#index'`, créer *app/controlers/home_controller.rb* et y ajouter 
@@ -78,8 +84,30 @@ end
 Dans *app/assets/javascripts/application.js*
 
 ```
-test_app = angular.module('test_app',[]);
+test_app = angular.module('test_app', ['ionic', 'test_app.controllers', 'ng-token-auth'])
+.run(function($ionicPlatform) {
+  $ionicPlatform.ready(function() {
+    // Hide the accessory bar by default (remove this to show the accessory bar above the keyboard
+    // for form inputs)
+    if (window.cordova && window.cordova.plugins.Keyboard) {
+      cordova.plugins.Keyboard.hideKeyboardAccessoryBar(true);
+      cordova.plugins.Keyboard.disableScroll(true);
+    }
+    if (window.StatusBar) {
+      // org.apache.cordova.statusbar required
+      StatusBar.styleDefault();
+    }
+  });
+})
 ``` 
+
+Dans *app/assets/javascripts/controllers.js*
+
+```javascript
+angular.module('test_app.controllers', [])
+.controller('AppCtrl', function($scope, $ionicModal, $timeout, $rootScope) {
+}
+```
 
 Dans *app/views/home/index.html.erb*
 
