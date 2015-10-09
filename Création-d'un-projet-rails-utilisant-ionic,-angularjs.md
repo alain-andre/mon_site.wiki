@@ -127,12 +127,54 @@ angular.module('test_app.controllers', [])
 });
 ```
 
-Dans *app/views/home/index.html.erb*
+Dans *app/views/home/index.json.jbuilder*
 
 ```html
-<body ng-app="test_app">
-  <ion-nav-view></ion-nav-view> 
-</body>
+json.partial! 'home'
 ```
 
-Dans *app/views/home/index.html.erb*
+# Tests
+Exécuter la commande `rails generate rspec:install` puis éditer le fichier *spec/spec_helper.rb*
+
+```ruby
+ENV["RAILS_ENV"] ||= 'test'
+require File.expand_path("../../config/environment", __FILE__)
+require 'rspec/rails'
+require 'rspec/autorun'
+require 'capybara/rails'
+
+Dir[Rails.root.join("spec/support/**/*.rb")].each { |f| require f }
+
+ActiveRecord::Migration.check_pending! if defined?(ActiveRecord::Migration)
+
+RSpec.configure do |config|
+  config.use_transactional_fixtures = true
+  config.infer_spec_type_from_file_location!
+  
+  config.expect_with :rspec do |c|
+    c.syntax = :expect
+  end
+
+  config.before(:suite) do
+    DatabaseCleaner.clean_with :truncation
+    DatabaseCleaner.clean_with :transaction
+  end
+
+  config.after(:each) do
+    ActionMailer::Base.deliveries.clear
+  end
+
+  config.around(:each, type: :feature, js: true) do |ex|
+    DatabaseCleaner.strategy = :truncation
+    DatabaseCleaner.start
+    self.use_transactional_fixtures = false
+    ex.run
+    self.use_transactional_fixtures = true
+    DatabaseCleaner.clean
+  end
+
+  config.treat_symbols_as_metadata_keys_with_true_values = true
+  config.infer_base_class_for_anonymous_controllers = false
+  config.order = "random"
+end
+```
