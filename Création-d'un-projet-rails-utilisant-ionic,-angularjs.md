@@ -48,22 +48,13 @@ Exécuter la commande `rake bower:install`.
 Ajouter dans *config/application.rb*
 
 ```ruby
-    config.assets.paths << Rails.root.join("vendor","assets","bower_components")
-    config.assets.paths << Rails.root.join("vendor","assets","bower_components","bootstrap-sass-official","assets","fonts")
+    config.assets.paths << Rails.root.join("vendor","assets","bower_components","fonts")
     config.assets.precompile << %r(.*.(?:eot|svg|ttf|woff|woff2)$)
   end
 end
 ```
 
-Dans *application.js*, retirer la ligne `//= require turbolinks` et y mettre.
-  
-```ruby
-//= require ionic/js/ionic.bundle.js
-//= require angular-cookie/angular-cookie.js
-//= require ng-token-auth/dist/ng-token-auth.js
-```
-
-Dans *application.css.scss*
+Renommer *application.css* en *application.css.scss* et y ajouter l'appel au css ionic.
 
 ```ruby
   *= require_tree .
@@ -81,9 +72,13 @@ class HomeController < ApplicationController
 end
 ```
 
-Dans *app/assets/javascripts/application.js*
+Dans *app/assets/javascripts/application.js*, retirer la ligne `//= require turbolinks` et y mettre.
+  
+```ruby
+//= require ionic/js/ionic.bundle.js
+//= require angular-cookie/angular-cookie.js
+//= require ng-token-auth/dist/ng-token-auth.js
 
-```
 test_app = angular.module('test_app', ['ionic', 'test_app.controllers', 'ng-token-auth'])
 .run(function($ionicPlatform) {
   $ionicPlatform.ready(function() {
