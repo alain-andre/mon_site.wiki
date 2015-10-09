@@ -74,7 +74,7 @@ end
 
 Dans *app/assets/javascripts/application.js*, retirer la ligne `//= require turbolinks` et y mettre.
   
-```ruby
+```javascript
 //= require ionic/js/ionic.bundle.js
 //= require angular-cookie/angular-cookie.js
 //= require ng-token-auth/dist/ng-token-auth.js
