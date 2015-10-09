@@ -101,24 +101,38 @@ Dans *app/assets/javascripts/controllers.js*
 ```javascript
 angular.module('test_app.controllers', [])
 .controller('AppCtrl', function($scope, $ionicModal, $timeout, $rootScope) {
-}
+  // With the new view caching in Ionic, Controllers are only called
+  // when they are recreated or on app start, instead of every page change.
+  // To listen for when this page is active (for example, to refresh data),
+  // listen for the $ionicView.enter event:
+  //$scope.$on('$ionicView.enter', function(e) {
+  //});
+
+  $rootScope.$on('auth:validation-success', function(ev, user) {
+    alert('validation-success');
+    console.log(user);
+  });
+
+.controller('LoginCtrl', function($scope, $auth) {
+  $scope.authenticate = function(oauth) {
+    $auth.authenticate(oauth)
+      .then(function(resp) {
+        // handle success
+        console.log(resp);
+      })
+      .catch(function(resp) {
+        // handle errors
+      });
+  };
+});
 ```
 
 Dans *app/views/home/index.html.erb*
 
 ```html
-<div class="container-fluid" ng-app="test_app">
-  <div class="panel panel-success">
-    <div class="panel-heading">
-      <h1 ng-if="name">Hello, {{name}}</h1>
-    </div>
-    <div class="panel-body">
-      <form class="form-inline">
-        <div class="form-group">
-          <input class="form-control" type="text" placeholder="Enter your name" autofocus ng-model="name">
-        </div>
-      </form>
-    </div>
-  </div>
-</div>
+<body ng-app="test_app">
+  <ion-nav-view></ion-nav-view> 
+</body>
 ```
+
+Dans *app/views/home/index.html.erb*
