@@ -1,6 +1,6 @@
 
 ```
-rails new test_app --skip-bundle --quiet --database=sqlite3
+rails new test_app --skip-bundle --skip-javascript --quiet --database=sqlite3
 ```
 
 Ajouter dans le Gemfile
