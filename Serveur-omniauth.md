@@ -34,7 +34,8 @@ end
 ```
 
 Renseigner dans le fichier les informations nécessaires : 
-```
+
+```ruby
 default: &default
   LINKEDIN_KEY: 
   LINKEDIN_SECRET: 
@@ -58,7 +59,6 @@ test:
 production:
   <<: *default
   SERVER: 'http://test_app.herokuapp.com'
-  
 ```
 
 Finalement exécuter la migration `rake db:migrate`.
