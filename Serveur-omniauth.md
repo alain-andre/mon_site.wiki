@@ -32,3 +32,33 @@ Rails.application.config.middleware.use OmniAuth::Builder do
   provider :google_oauth2, ENV["GOOGLE_KEY"], ENV["GOOGLE_SECRET"]
 end
 ```
+
+Renseigner dans le fichier les informations nécessaires : 
+```
+default: &default
+  LINKEDIN_KEY: 
+  LINKEDIN_SECRET: 
+  TWITTER_KEY: 
+  TWITTER_SECRET: 
+  FACEBOOK_KEY: 
+  FACEBOOK_SECRET: 
+  GITHUB_KEY: 
+  GITHUB_SECRET: 
+  GOOGLE_KEY: 
+  GOOGLE_SECRET: 
+
+development:
+  <<: *default
+  SERVER: 'http://localhost:3000'
+
+test:
+  <<: *default
+  SERVER: 'http://localhost:3000'
+
+production:
+  <<: *default
+  SERVER: 'http://test_app.herokuapp.com'
+  
+```
+
+Finalement exécuter la migration `rake db:migrate`.
