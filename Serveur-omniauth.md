@@ -12,7 +12,7 @@ Ajouter les gems suivantes pour une identification via twitter, linkedin, facebo
 gem 'omniauth-twitter' # Configurer son app : https://apps.twitter.com/
 gem 'omniauth-linkedin' # Configurer son app : https://www.linkedin.com/developer/apps
 gem 'omniauth-facebook' # Configurer son app : https://developers.facebook.com/apps/
-em "omniauth-google-oauth2" # Configurer son app : https://console.developers.google.com/
+gem "omniauth-google-oauth2" # Configurer son app : https://console.developers.google.com/
 ```
 
 Exécuter les commandes : 
