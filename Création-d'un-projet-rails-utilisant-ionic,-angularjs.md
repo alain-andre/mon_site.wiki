@@ -45,15 +45,6 @@ asset 'ng-token-auth', '~0.0.28'
 
 Exécuter la commande `rake bower:install`.
 
-Ajouter dans *config/application.rb*
-
-```ruby
-    config.assets.paths << Rails.root.join("vendor","assets","bower_components","fonts")
-    config.assets.precompile << %r(.*.(?:eot|svg|ttf|woff|woff2)$)
-  end
-end
-```
-
 Renommer *application.css* en *application.css.scss* et y ajouter l'appel au css ionic.
 
 ```ruby
@@ -127,11 +118,15 @@ angular.module('test_app.controllers', [])
 });
 ```
 
-Dans *app/views/home/index.json.jbuilder*
+Dans *app/views/home/index.html*
 
 ```html
-json.partial! 'home'
+<div ng-app="test_app">
+  <ion-nav-view></ion-nav-view> 
+</div>
 ```
+
+Positionner son code ionic dans le répertoire *public* et voilà l'application tourne sur rails, il est possible de développer les apis, oauth etc.
 
 # Tests
 Exécuter la commande `rails generate rspec:install` puis éditer le fichier *spec/spec_helper.rb*
