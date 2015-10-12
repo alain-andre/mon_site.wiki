@@ -21,7 +21,9 @@ On doit ensuite ajouter les appels aux scripts. Assurez vous d'avoir *ionic*, *a
 <script src="/js/ng-token-auth/dist/ng-token-auth.js"></script>
 ```
 
-Il reste à modifier le fichier *www/js/app.js* et à s'assurer qu'il ajoute la dépendance **ng-token-auth**. Ajoutez la configuration suivante pour le *$authProvider*. L'adressage */auth/twitter* vient du fait que le back-end a créé cette route à l'aide de la commande `rails g devise_token_auth:install User auth`. Si vous avez utilisé autre chose que **auth**, modifiez les adressages.
+Il reste à modifier le fichier *www/js/app.js* et à s'assurer qu'il ajoute la dépendance **ng-token-auth**. Ajoutez la configuration suivante pour le *$authProvider*. 
+
+L'adressage */auth/twitter* vient du fait que le back-end a créé cette route à l'aide de la commande `rails g devise_token_auth:install User auth`. Si vous avez utilisé autre chose que **auth**, modifiez les adressages.
 
 ```javascript
 angular.module('starter', ['ng-token-auth'])
@@ -79,7 +81,7 @@ Ouvrez le fichier *www/js/app.js* et définissons les routes possibles.
 
 ```javascript
 angular.module('starter')
-  .config(function ($stateProvider, $urlRouterProvider, USER_ROLES) {
+  .config(function ($stateProvider, $urlRouterProvider) {
     $stateProvider
       .state('login', {
         url: '/',
