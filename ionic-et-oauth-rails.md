@@ -1,7 +1,10 @@
 Cet article décrit comment faire une application web en utilisant Angularjs pour le frontend et rails pour la backend. Tout au long de l'article, changez **starter** par le nom de votre application.
 
-# frontend
-Tout d'abord nous allons commencer par le frontend. Cette partie doit nous permettre de nous **identifier** avec un compte twitter, nous donner **accès** à une partie spécifique et nous afficher une page d'**identification** si nous ne sommes pas encore identifiés.
+# Back end
+Pour le back-end, nous utilisons [devise_token_auth](https://github.com/lynndylanhurley/devise_token_auth). Pour les détails de l'installation et de la configuration, lisez cet [article]().
+
+# Front end
+Cette partie doit nous permettre de nous **identifier** avec un compte twitter, nous donner **accès** à une partie spécifique et nous afficher une page d'**identification** si nous ne sommes pas encore identifiés. Ce code est fait pour une application indépendante d'un projet rails. Pour une imbrication de ces actions dans un projet rails, il faut consulter l'article [suivant]().
 
 # Préparation
 Tout d'abord, nous allons ajouter [ng-token-auth](https://github.com/lynndylanhurley/ng-token-auth) au projet.
@@ -10,15 +13,15 @@ Tout d'abord, nous allons ajouter [ng-token-auth](https://github.com/lynndylanhu
 bower install ng-token-auth --save
 ```
 
-On doit ensuite ajouter les appels aux scripts. Assurez vous d'avoir *angular*, *angular-cookie* et *ng-token-auth*.
+On doit ensuite ajouter les appels aux scripts. Assurez vous d'avoir *ionic*, *angular-cookie* et *ng-token-auth*.
 
 ```javascript
-<script src="/js/angular/angular.js"></script>
+<script src="/js/'ionic/ionic.js"></script>
 <script src="/js/angular-cookie/angular-cookie.js"></script>
 <script src="/js/ng-token-auth/dist/ng-token-auth.js"></script>
 ```
 
-Il reste à modifier le fichier *www/js/app.js* et à s'assurer qu'il ajoute la dépendance **ng-token-auth** et ajoutez la configuration suivante pour le *$authProvider*.
+Il reste à modifier le fichier *www/js/app.js* et à s'assurer qu'il ajoute la dépendance **ng-token-auth**. Ajoutez la configuration suivante pour le *$authProvider*. L'adressage */auth/twitter* vient du fait que le back-end a créé cette route à l'aide de la commande `rails g devise_token_auth:install User auth`. Si vous avez utilisé autre chose que **auth**, modifiez les adressages.
 
 ```javascript
 angular.module('starter', ['ng-token-auth'])
@@ -34,35 +37,8 @@ angular.module('starter', ['ng-token-auth'])
     });
 });
 ```
-
-Ensuite, nous allons créer 3 fichiers dans *www/js*: *controllers.js*, *services.js*, *constants.js* et les ajouter dans le *header* du fichier *index.html*.
-
-```javascript
-<script src="js/controllers.js"></script>
-<script src="js/services.js"></script>
-<script src="js/constants.js"></script>
-```
-Maintenant nous allons créer les fichiers suivants dans *www/templates/*: *login.html* et *dashboard.html*.
-
-# Création des constantes
-Ouvrez le fichier *www/js/constants.js* et ajoutez-y les lignes suivantes. Ceci va nous permettre d'accéder à ces informations de partout dans notre application comme un service; Angularjs les appelle d'ailleurs des **constant service**.
-
-```javascript
-angular.module('starter')
- 
-.constant('AUTH_EVENTS', {
-  notAuthenticated: 'auth-not-authenticated',
-  notAuthorized: 'auth-not-authorized'
-})
- 
-.constant('USER_ROLES', {
-  logged: 'logged_role',
-  public: 'public_role'
-});
-```
-
 # Création des vues
-Nous allons maintenant nous attaquer aux vues et donc aux contrôleurs. 
+Maintenant nous allons créer les fichiers suivants dans *www/templates/*: *login.html* et *dashboard.html*. Nous allons nous attaquer aux vues et donc aux contrôleurs.
 
 Ouvrez le fichier *www/index.html* et ajoutez *ng-controller="AppCtrl"*.
  
