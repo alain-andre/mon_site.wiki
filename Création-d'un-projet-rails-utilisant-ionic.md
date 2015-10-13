@@ -63,14 +63,14 @@ class HomeController < ApplicationController
 end
 ```
 
-Dans *app/assets/javascripts/application.js*, retirer la ligne `//= require turbolinks` et y mettre.
+Dans *app/assets/javascripts/application.js*, retirer la ligne `//= require turbolinks` et y mettre le code suivant.
   
 ```javascript
 //= require ionic/js/ionic.bundle.js
 //= require angular-cookie/angular-cookie.js
 //= require ng-token-auth/dist/ng-token-auth.js
 
-test_app = angular.module('test_app', ['ionic', 'test_app.controllers', 'ng-token-auth'])
+test_app = angular.module('test_app', ['ionic', 'test_app.controllers'])
 .run(function($ionicPlatform) {
   $ionicPlatform.ready(function() {
     // Hide the accessory bar by default (remove this to show the accessory bar above the keyboard
@@ -98,24 +98,6 @@ angular.module('test_app.controllers', [])
   // listen for the $ionicView.enter event:
   //$scope.$on('$ionicView.enter', function(e) {
   //});
-
-  $rootScope.$on('auth:validation-success', function(ev, user) {
-    alert('validation-success');
-    console.log(user);
-  });
-
-.controller('LoginCtrl', function($scope, $auth) {
-  $scope.authenticate = function(oauth) {
-    $auth.authenticate(oauth)
-      .then(function(resp) {
-        // handle success
-        console.log(resp);
-      })
-      .catch(function(resp) {
-        // handle errors
-      });
-  };
-});
 ```
 
 Dans *app/views/home/index.html*
@@ -126,10 +108,26 @@ Dans *app/views/home/index.html*
 </div>
 ```
 
-Positionner son code ionic dans le répertoire *public* et voilà l'application tourne sur rails, il est possible de développer les apis, oauth etc.
+Configurer *app/views/layouts/application.html* de façon à prendre en compte les bons javascripts et css.
+
+Ajouter dans *config/application.rb* la prise en compte des fichiers se trouvant dans *assets* qui ne font pas partie des conventions Rails.
+
+```ruby
+    config.assets.paths << Rails.root.join("vendor", "assets", "bower_components", "fonts")
+    config.assets.precompile << %r(.*.(?:eot|svg|ttf|woff|woff2)$)
+  end
+end
+```
+
+Maintenant il faut ajouter dans le *Gemfile* `gem 'angular-rails-templates'` puis exécuter la commande `bundle install`. 
+
+Ceci permet de prendre en compte tous les templates HTML dans le *$templateCache* en utilisant le pipeline assets. De cette façon, le *$routeProvider* pourra appeler le template qu'il lui faut pour l'URL demandée.
+
+Il ne reste plus qu'à positionner son code *www* de Ionic dans le répertoire *app/assets/javascripts* et voilà l'application tourne sur rails, il est possible de développer le front et le back dans un même projet en écrivant le code une seule fois.
 
 # Tests
-Exécuter la commande `rails generate rspec:install` puis éditer le fichier *spec/spec_helper.rb*
+
+Pour utiliser [Capybara](https://github.com/jnicklas/capybara) et [Selenium](https://github.com/wolfdancer/selenium), il faut exécuter la commande `rails generate rspec:install` puis éditer le fichier *spec/spec_helper.rb* comme suit.
 
 ```ruby
 ENV["RAILS_ENV"] ||= 'test'
@@ -173,3 +171,25 @@ RSpec.configure do |config|
   config.order = "random"
 end
 ```
+
+Il est possible alors de simuler des actions utilisateur côté client. Par exemple, admettons que nous ayons une page avec un champ et un bouton de recherche, la **feature** ressemblerait à ceci dans le fichier *spec/features/search_spec.rb*.
+
+```ruby
+require 'spec_helper.rb'
+
+feature "Looking up recipes", js: true do
+  scenario "finding recipes" do
+    visit '/'
+    fill_in "keywords", with: "baked"
+    click_on "Search"
+
+    expect(page).to have_content("Baked Potato")
+    expect(page).to have_content("Baked Brussel Sprouts")
+  end
+end
+```
+
+Pour le tester, exécuter la commande `rake spec`.
+
+# Sources
+* http://angular-rails.com
