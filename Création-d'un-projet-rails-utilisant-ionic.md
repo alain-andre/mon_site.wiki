@@ -17,19 +17,15 @@ group :production do
 end
 
 group :development, :test do
-  gem 'rspec-rails', '~> 3.0.0'
-  gem 'factory_girl_rails' 
-  # Use sqlite3 as the database for Active Record
+  gem "capybara"
+  gem "database_cleaner"
+  gem "selenium-webdriver"
+  gem 'teaspoon-jasmine'
+  gem 'phantomjs'
   gem 'sqlite3'
-  # Spring speeds up development by keeping your application running in the background. Read more: https://github.com/rails/spring
-  gem 'spring'
-  # Simple, Heroku-friendly Rails app configuration using ENV and a single YAML file
   gem 'figaro'
-   # Call 'byebug' anywhere in the code to stop execution and get a debugger console
   gem 'byebug'
-  # Access an IRB console on exception pages or by using <%= console %> in views
   gem 'web-console', '~> 2.0'
-  gem 'pry-remote'
 end
 ```
 
@@ -127,7 +123,7 @@ Il ne reste plus qu'à positionner son code *www* de Ionic dans le répertoire *
 
 # Tests
 
-Pour utiliser [Capybara](https://github.com/jnicklas/capybara) et [Selenium](https://github.com/wolfdancer/selenium), il faut exécuter la commande `rails generate rspec:install` puis éditer le fichier *spec/spec_helper.rb* comme suit.
+Pour utiliser [Capybara](https://github.com/jnicklas/capybara) et [Selenium webdriver](https://github.com/vertis/selenium-webdriver), il faut exécuter la commande `rails generate rspec:install` puis éditer le fichier *spec/spec_helper.rb* comme suit.
 
 ```ruby
 ENV["RAILS_ENV"] ||= 'test'
@@ -190,6 +186,36 @@ end
 ```
 
 Pour le tester, exécuter la commande `rake spec`.
+
+Il est aussi possible de tester les contrôleurs JavaScripts d'AngularJS grâce à **teaspoon**. Il faut commencer par la commande `rails generate teaspoon:install --coffee`. Si des fichiers ne sont pas trouvés lors des tests (dû au fait que PhantomJS agit comme un navigateur et qu'il peut ne pas trouver les fichiers composés de hash fournit par assets), il faut les ajouter dans le fichier *config/initializers/assets.rb* comme ci-dessous.
+
+```ruby
+Rails.application.config.assets.precompile += %w( 
+  teaspoon.css
+  teaspoon-teaspoon.js
+  teaspoon-jasmine.js
+)
+```
+
+Rails est configuré, il faut maintenant ajouter au Bowerfile les paquets suivants : 
+
+```ruby
+asset 'angular-resource'
+asset 'angular-mocks'
+```
+
+Exécuter la commande `rake bower:install` puis appeler les scripts dans *app/assets/javascripts/application.js*.
+
+```javascript
+//= require angular-resource/angular-resource
+//= require angular-rails-templates
+```
+
+Puis pour finir, il reste à ajouter le module dans l'application Angular *app/assets/javascripts/application.js*.
+
+```javascript
+test_app = angular.module('test_app', ['ionic', 'test_app.controllers', 'ngResource']){
+```
 
 # Sources
 * http://angular-rails.com
