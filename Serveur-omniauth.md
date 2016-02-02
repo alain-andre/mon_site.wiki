@@ -36,6 +36,7 @@ end
 Renseigner dans le fichier les informations nécessaires : 
 
 ```ruby
+# config/application.yml
 default: &default
   LINKEDIN_KEY: 
   LINKEDIN_SECRET: 
